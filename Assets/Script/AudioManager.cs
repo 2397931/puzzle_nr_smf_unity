@@ -32,22 +32,18 @@ public class AudioManager : MonoBehaviour
             JouerBips(nombreBips);
         }
 
-        // Volume selon les chiffres trouvés
+        // VITESSE DES BIPS SELON LA MANCHE
         if (chiffresTrouves == 0)
         {
-            volumeRadio = 0.2f;
+            sourceAudio.pitch = 1.3f;
         }
         else if (chiffresTrouves == 1)
         {
-            volumeRadio = 0.7f;
+            sourceAudio.pitch = 2f;
         }
-        else if (chiffresTrouves == 2)
+        else
         {
-            volumeRadio = 0.95f;
-        }
-        else if (chiffresTrouves == 3)
-        {
-            volumeRadio = 1f;
+            sourceAudio.pitch = 3f;
         }
 
         // Augmentation progressive du volume

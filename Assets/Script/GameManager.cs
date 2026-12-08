@@ -1,11 +1,13 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-
 public class GameManager : MonoBehaviour
 {
+    public OscProcess oscProcess;
+
     public TMP_Text compteToursText;
     public TMP_Text mancheText;
 
@@ -31,6 +33,7 @@ public class GameManager : MonoBehaviour
     public float dureeErreur = 2f;
 
     private Coroutine coroutineErreur;
+    private bool redemarrageEnCours = false;
 
     void Start()
     {
@@ -83,12 +86,30 @@ public class GameManager : MonoBehaviour
         coroutineErreur = null;
     }
 
+    // Recommencer la partie
     public void Recommencer()
-{
-    UnityEngine.SceneManagement.SceneManager.LoadScene(
-        UnityEngine.SceneManagement.SceneManager.GetActiveScene().name
-    );
-}
-}
+    {
+        if (redemarrageEnCours)
+        {
+            return;
+        }
 
+        redemarrageEnCours = true;
 
+        // Envoyer le message à Arduino
+        oscProcess.ReinitialiserArduino();
+
+        StartCoroutine(RedemarrerJeu());
+    }
+
+    IEnumerator RedemarrerJeu()
+    {
+        // Laisser le temps à Arduino de se réinitialiser
+        yield return new WaitForSecondsRealtime(0.5f);
+
+        // Recharger la scène Unity
+        UnityEngine.SceneManagement.SceneManager.LoadScene(
+            UnityEngine.SceneManagement.SceneManager.GetActiveScene().name
+        );
+    }
+}
